@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atenean Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">AdNU Mart</div>
+        <nav id="userNav" class="hidden">
+            <ul class="nav-links">
+                <li><a href="#" data-target="homeSection" class="active">Home</a></li>
+                <li><a href="#" data-target="searchSection">Search</a></li>
+                <li><a href="#" data-target="sellSection">Sell</a></li>
+                <li><a href="#" data-target="reviewSection">Reviews</a></li>
+            </ul>
+            <div class="user-controls">
+                <span id="currentUser"></span>
+                <button id="logoutBtn" class="btn-outline">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="loginSection" class="auth-container">
+            <h2>Atenean Marketplace</h2>
+            <p>Please log in with your Gbox account to buy, sell, and review.</p>
+            <form id="loginForm" class="input-group">
+                <input type="email" id="emailInput" placeholder="Enter your Gbox email" required>
+                <button type="submit" id="loginBtn" class="btn-primary">Verify Email</button>
+            </form>
+            <p id="errorMsg" class="error hidden">Access denied. Must be a valid @gbox.adnu.edu.ph address.</p>
+        </section>
+
+        <section id="profileSetupSection" class="auth-container hidden">
+            <h2>Complete Your Profile</h2>
+            <p>Welcome! Please set up your display name and username before entering the marketplace.</p>
+            <form id="profileForm" class="input-group">
+                <input type="text" id="profileName" placeholder="Your Full Name" required>
+                <input type="text" id="profileUsername" placeholder="Desired Username (e.g., cool_atenean)" required>
+                <button type="submit" id="completeProfileBtn" class="btn-primary">Enter Marketplace</button>
+            </form>
+        </section>
+
+        <section id="homeSection" class="page-section hidden">
+            <div class="welcome-banner">
+                <h2 id="welcomeText">Welcome to AdNU Mart Dashboard</h2>
+                <p>Use the navigation bar above to explore products, promote your business, or leave reviews for your fellow Ateneans.</p>
+            </div>
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <h3>Active Listings</h3>
+                    <p id="statListings">0</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <h2>⭐ Highly Recommended</h2>
+                <p style="margin-bottom: 1rem; color: var(--text-light);">Top-rated products and services from the Atenean community.</p>
+                <div id="recommendedFeed" class="grid-container">
+                    </div>
+            </div>
+        </section>
+
+        <section id="searchSection" class="page-section hidden">
+            <h2>Find Products & Businesses</h2>
+            <div class="search-controls">
+                <input type="text" id="searchInput" placeholder="Search by name or description...">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="food">Food & Beverage</option>
+                    <option value="services">Services & Tutoring</option>
+                    <option value="retail">Retail & Merchandise</option>
+                </select>
+            </div>
+            <div id="searchFeed" class="grid-container"></div>
+        </section>
+
+        <section id="sellSection" class="page-section hidden">
+            <div class="post-card">
+                <h2>Promote Your Business</h2>
+                <input type="text" id="productName" placeholder="Product or Business Name" required>
+                <select id="productCategory" class="full-width-select">
+                    <option value="food">Food & Beverage</option>
+                    <option value="services">Services & Tutoring</option>
+                    <option value="retail">Retail & Merchandise</option>
+                </select>
+                <textarea id="productDesc" placeholder="Describe your product or service..." required></textarea>
+                
+                <input type="tel" id="productPhone" placeholder="Contact Number (Optional)">
+                <input type="email" id="productEmail" placeholder="Alternative Email (Optional)">
+                
+                <button id="postBtn" class="btn-secondary w-100 mt-1">Post Listing</button>
+            </div>
+        </section>
+
+        <section id="reviewSection" class="page-section hidden">
+            <h2>Community Reviews</h2>
+            <p>See what other Ateneans are saying, or drop a rating yourself.</p>
+            <div id="reviewFeed" class="grid-container"></div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
